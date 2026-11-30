@@ -21,8 +21,13 @@ Needs cmake >= 3.22, ninja, and `arm-none-eabi-gcc` 12.2/12.3/15.3.
 ## What differs from the Rack version
 Only widgets (see `mm_widgets.hpp`); the module/DSP code is shared. MetaModule
 draws knobs/buttons/faders/lights itself, so the custom NanoVG widgets are swapped
-for stock ones. Cosmetic differences on device: FEEL knobs show the param value
-(not the live scene blend), RATE isn't BPM-snapped, buttons use stock light colours,
-faders use stock slider art, and the A/B letters, OCT +/- glyphs and Intel depth
-gauges are not drawn. The panel PNG in `assets/` is rendered from `res/SpacesCommand.svg`
-(re-render at 240px height if you change the panel).
+for ones built the same way as skyline-mm (proven on hardware): sliders and jacks
+are `app::SvgSlider`/`app::SvgPort` using SVGs bundled with the plugin
+(`svg/*.svg`, pre-rendered to `assets/*.png`), buttons are `VCVButton` with a separate
+light, knobs are `RoundBlackKnob`.
+
+Cosmetic differences on device: FEEL knobs show the param value (not the live scene
+blend), RATE isn't BPM-snapped, knobs are stock size, and the fader-cap step LEDs, A/B
+letters, OCT +/- glyphs and Intel depth gauges are not drawn. The panel PNG in
+`assets/` is rendered from `res/SpacesCommand.svg` at 240px height (re-render if you
+change the panel); the slider/jack PNGs are rendered from `metamodule/svg/`.
