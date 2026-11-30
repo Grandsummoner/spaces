@@ -967,6 +967,14 @@ struct SpacesCommand : Module {
 // =====================================================================
 constexpr float SpacesCommand::kAutoTripSec[5];
 
+// MetaModule build (-DMETAMODULE, see metamodule/): the custom NanoVG-drawn
+// widgets below can't render on the device (Param/Jack/Light widgets are drawn
+// by the MetaModule engine), so that build substitutes stock-based widgets from
+// metamodule/mm_widgets.hpp. The normal VCV Rack build is unchanged.
+#ifdef METAMODULE
+#include "mm_widgets.hpp"
+#else
+#define MM_WIDGET_ADDPARAM_OVERLOADS
 // Custom horizontal crossfader handle -- a real fader CAP that slides
 // along the SCENE track, per explicit request that it must not be a
 // knob. Drag horizontally; position maps directly to MORPH_PARAM.
@@ -1609,8 +1617,10 @@ struct AutoModeButton : ParamWidget {
 		}
 	}
 };
+#endif  // METAMODULE
 
 struct SpacesCommandWidget : ModuleWidget {
+	MM_WIDGET_ADDPARAM_OVERLOADS
 	SpacesCommandWidget(SpacesCommand* module) {
 		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/SpacesCommand.svg")));
@@ -1619,6 +1629,10 @@ struct SpacesCommandWidget : ModuleWidget {
 		// (x,y), sized to the given radius (mm), for the given channel/
 		// color. Used on the 4 knobs Intel can modulate (RATE/ENTROPY/
 		// DENS/SWING), right after each knob's own addParam below.
+#ifdef METAMODULE
+		// Animated NanoVG depth-gauge arcs can't be drawn on MetaModule: no-op.
+		auto addDepthArc = [&](float, float, float, int, NVGcolor) {};
+#else
 		auto addDepthArc = [&](float x, float y, float radiusMm, int channel, NVGcolor color) {
 			auto* arc = new ModDepthArc();
 			arc->mod = module;
@@ -1630,6 +1644,7 @@ struct SpacesCommandWidget : ModuleWidget {
 			arc->box.pos = mm2px(Vec(x, y)).minus(Vec(rPx, rPx));
 			addChild(arc);
 		};
+#endif
 
 		addChild(createLightCentered<SmallLight<BlueLight>>(mm2px(Vec(7.0, 5.5)), module, SpacesCommand::LINK_LEFT_LIGHT));
 		addChild(createLightCentered<SmallLight<BlueLight>>(mm2px(Vec(186.0, 5.5)), module, SpacesCommand::LINK_RIGHT_LIGHT));

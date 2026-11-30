@@ -1,0 +1,12 @@
+{
+	"MetaModuleBrandName": "Grandsummoner",
+	"MetaModulePluginMaintainer": "Grandsummoner",
+	"MetaModulePluginMaintainerUrl": "https://github.com/Grandsummoner/spaces",
+	"MetaModuleDescription": "Spaces Command: dual-scene probabilistic CV/gate arpeggiator and sequencer, ported from the VCV Rack plugin.",
+	"MetaModuleIncludedModules": [
+		{
+			"slug": "SpacesCommand",
+			"name": "Spaces Command"
+		}
+	]
+}
