@@ -24,10 +24,10 @@ draws knobs/buttons/faders/lights itself, so the custom NanoVG widgets are swapp
 for ones built the same way as skyline-mm (proven on hardware): sliders and jacks
 are `app::SvgSlider`/`app::SvgPort` using SVGs bundled with the plugin
 (`svg/*.svg`, pre-rendered to `assets/*.png`), buttons are `VCVButton` with a separate
-light, knobs are `RoundBlackKnob`.
+light, knobs are `SvgKnob` with bundled art (original size, dark body).
 
 Cosmetic differences on device: FEEL knobs show the param value (not the live scene
-blend), RATE isn't BPM-snapped, knobs are stock size, and the fader-cap step LEDs, A/B
+blend), RATE isn't BPM-snapped, knobs are the original size, and the fader-cap step LEDs, A/B
 letters, OCT +/- glyphs and Intel depth gauges are not drawn. The panel PNG in
 `assets/` is rendered from `res/SpacesCommand.svg` at 240px height (re-render if you
 change the panel); the slider/jack PNGs are rendered from `metamodule/svg/`.

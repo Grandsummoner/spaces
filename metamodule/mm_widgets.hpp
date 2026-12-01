@@ -16,12 +16,12 @@
 //    stock VCVSliderHorizontal (it never sets a handle SVG);
 //  - jacks are app::SvgPort with a bundled SVG instead of PJ301MPort;
 //  - buttons are plain VCVButton, with the light added as a separate child;
-//  - knobs are plain RoundBlackKnob.
+//  - knobs are bundled-SVG knob.
 //
 // Known visual/behavioural differences on device (cosmetic only, the DSP is
 // identical):
 //  - FEEL knobs show the param value, not the live scene-blend; RATE is not
-//    snapped to whole BPM; knobs are the stock RoundBlackKnob size.
+//    snapped to whole BPM; knobs are bundled SvgKnob art at the original sizes.
 //  - Buttons/faders use stock/simple artwork; the 8 step-position LEDs on the
 //    fader caps, the A/B letters, OCT +/- glyphs and the Intel depth-gauge
 //    arcs are not drawn.
@@ -30,12 +30,24 @@
 using namespace rack::componentlibrary;
 
 // ---- Knobs ---------------------------------------------------------------
-struct MorphKnob : RoundBlackKnob {
+struct MorphKnob : app::SvgKnob {
 	float* displayValuePtr = nullptr;  // ignored on MetaModule
 	int quantizeSteps = 0;             // ignored on MetaModule
 	int numTicks = 0;                  // ignored on MetaModule
+	MorphKnob() {
+		minAngle = -0.75f * (float) M_PI;
+		maxAngle = 0.75f * (float) M_PI;
+		setSvg(APP->window->loadSvg(asset::plugin(pluginInstance, "res/SpacesKnob.svg")));
+	}
 };
-#define Trimpot RoundBlackKnob
+struct SpacesTrim : app::SvgKnob {
+	SpacesTrim() {
+		minAngle = -0.75f * (float) M_PI;
+		maxAngle = 0.75f * (float) M_PI;
+		setSvg(APP->window->loadSvg(asset::plugin(pluginInstance, "res/SpacesTrim.svg")));
+	}
+};
+#define Trimpot SpacesTrim
 
 // ---- Jacks ---------------------------------------------------------------
 struct SpacesPort : app::SvgPort {
